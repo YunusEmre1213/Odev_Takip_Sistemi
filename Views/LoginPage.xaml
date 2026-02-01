@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OdevTakip.Views.LoginPage"
+             BackgroundColor="#121212">
+
+    <Grid>
+        <VerticalStackLayout Spacing="30" VerticalOptions="Center" Padding="30">
+            <Label Text="🚀 Görev Yöneticisi" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White"/>
+            <Label Text="Hedeflerine odaklan." FontSize="16" HorizontalOptions="Center" TextColor="Gray"/>
+
+            <VerticalStackLayout Spacing="15" Margin="0,30,0,0">
+                <Button Text="Öğrenci Girişi" HeightRequest="60" CornerRadius="15" BackgroundColor="#7B61FF" TextColor="White" FontAttributes="Bold" Clicked="OgrenciGirisi_Clicked"/>
+                <Button Text="Yönetici Girişi" HeightRequest="60" CornerRadius="15" BackgroundColor="Transparent" BorderColor="Gray" BorderWidth="1" TextColor="Gray" Clicked="YoneticiGirisi_Clicked"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

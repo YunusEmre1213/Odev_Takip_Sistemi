@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:OdevTakip"
+             x:Class="OdevTakip.MainPage"
+             BackgroundColor="#121212"
+             Title="Görevler">
+
+    <Grid RowDefinitions="Auto, *">
+        <VerticalStackLayout Grid.Row="0" Padding="20" Spacing="10" BackgroundColor="#121212">
+            <Label Text="GÜNLÜK GÖREVLER" FontSize="28" FontAttributes="Bold" TextColor="White"/>
+
+            <Border StrokeThickness="0" BackgroundColor="#252525" StrokeShape="RoundRectangle 10" Padding="10">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="{Binding Rutbe}" TextColor="#FFD700" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="{Binding ToplamPuan, StringFormat='{0} XP'}" TextColor="White"/>
+                    </Grid>
+                    <ProgressBar Progress="{Binding SeviyeIlerleme}" ProgressColor="#FFD700" ScaleY="2" Margin="0,5"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border IsVisible="{Binding IsYonetici}" StrokeThickness="0" BackgroundColor="#252525" StrokeShape="RoundRectangle 10" Padding="5">
+                <Grid ColumnDefinitions="*, 50, 50" ColumnSpacing="5">
+                    <Entry Grid.Column="0" Placeholder="Yeni görev..." PlaceholderColor="Gray" TextColor="White" Text="{Binding YeniOdevBaslik}"/>
+                    <Button Grid.Column="1" Text="🗑️" BackgroundColor="#CF6679" TextColor="White" Command="{Binding TemizleCommand}"/>
+                    <Button Grid.Column="2" Text="+" BackgroundColor="#7B61FF" TextColor="White" Command="{Binding EkleCommand}"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding OdevListesi}" Margin="15,0">
+            <CollectionView.EmptyView>
+                <Label Text="Liste yükleniyor..." TextColor="Gray" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,5">
+                        <Border StrokeShape="RoundRectangle 10" StrokeThickness="0" BackgroundColor="#1E1E1E" Padding="15" HeightRequest="90">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="Kart_Tapped" CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto, *">
+                                <CheckBox IsChecked="{Binding TamamlandiMi, Mode=TwoWay}" Color="#7B61FF" VerticalOptions="Center" InputTransparent="True"/>
+                                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center" Margin="10,0,0,0">
+                                    <Label Text="{Binding Baslik}" FontSize="16" FontAttributes="Bold" TextColor="White">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding TamamlandiMi}" Value="True">
+                                                <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                <Setter Property="TextColor" Value="Gray"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding Tarih}" FontSize="12" TextColor="Gray"/>
+                                        <Label Text="{Binding DurumMetni}" FontSize="12" TextColor="#7B61FF"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
